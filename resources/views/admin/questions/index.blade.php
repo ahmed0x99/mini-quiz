@@ -1,0 +1,11 @@
+@extends('layouts.app')
+@section('title', 'إدارة الأسئلة')
+@section('content')
+<section class="mx-auto max-w-6xl px-5 py-10">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4"><div><a href="{{ route('admin.dashboard') }}" class="text-sm text-muted hover:underline">لوحة المشرف</a><h1 class="mt-2 text-3xl font-bold text-primary">بنك الأسئلة</h1><p class="mt-2 text-muted">التعديلات هنا تؤثر على المحاولات الجديدة فقط.</p></div><a href="{{ route('admin.questions.create') }}" class="rounded-lg bg-primary px-5 py-3 font-semibold text-white hover:bg-primary-hover">إضافة سؤال</a></div>
+    @if(session('status'))<p class="mb-4 rounded-lg bg-success-soft px-4 py-3 text-success" role="status">{{ session('status') }}</p>@endif
+    <div class="overflow-hidden rounded-xl border border-border bg-white"><table class="w-full"><thead class="bg-page text-sm text-muted"><tr><th class="px-5 py-4 text-start">الترتيب</th><th class="px-5 py-4 text-start">السؤال</th><th class="px-5 py-4 text-start">المرفقات</th><th class="px-5 py-4 text-start">الحالة</th><th class="px-5 py-4"></th></tr></thead><tbody>
+        @forelse($questions as $question)<tr class="border-t border-border"><td class="px-5 py-4 tabular-nums">{{ $question->sort_order }}</td><td class="max-w-xl px-5 py-4">{{ \Illuminate\Support\Str::limit($question->content ?: 'سؤال بمرفقات فقط', 100) }}</td><td class="px-5 py-4">{{ $question->media->count() }}</td><td class="px-5 py-4"><span class="rounded-full px-3 py-1 text-xs {{ $question->is_active ? 'bg-success-soft text-success' : 'bg-page text-muted' }}">{{ $question->is_active ? 'نشط' : 'غير نشط' }}</span></td><td class="px-5 py-4"><div class="flex gap-3"><a class="font-semibold text-primary hover:underline" href="{{ route('admin.questions.edit', $question) }}">تعديل</a><form method="post" action="{{ route('admin.questions.destroy', $question) }}" onsubmit="return confirm('سيختفي السؤال من المحاولات الجديدة. هل تريد المتابعة؟')">@csrf @method('DELETE')<button class="font-semibold text-danger hover:underline">حذف</button></form></div></td></tr>@empty<tr><td colspan="5" class="px-5 py-12 text-center text-muted">لم تتم إضافة أسئلة بعد.</td></tr>@endforelse
+    </tbody></table></div>
+</section>
+@endsection

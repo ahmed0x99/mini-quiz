@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+@source "../../app/**/*.php";
+
+@theme {
+    --font-sans: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', Tahoma, sans-serif;
+    --color-primary: #0F2A43;
+    --color-primary-hover: #0B1F33;
+    --color-accent: #B08D57;
+    --color-page: #F6F7F9;
+    --color-border: #E2E6EB;
+    --color-ink: #1B2733;
+    --color-muted: #5B6B7B;
+    --color-success: #1E7F4F;
+    --color-success-soft: #E7F5EC;
+    --color-danger: #B42318;
+    --color-danger-soft: #FDECEA;
+    --color-warning: #9A6700;
+    --color-warning-soft: #FEF6E0;
+}
+
+:root { color-scheme: light; }
+body { font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', Tahoma, sans-serif; }
+button, input { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #B08D57; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

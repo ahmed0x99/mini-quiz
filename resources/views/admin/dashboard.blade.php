@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title', 'لوحة المشرف')
+@section('content')
+<section class="mx-auto max-w-6xl px-5 py-10"><div class="mb-8"><p class="text-sm font-semibold text-accent">الإدارة</p><h1 class="mt-2 text-3xl font-bold text-primary">لوحة المشرف</h1><p class="mt-2 text-muted">إدارة أسئلة الاختبار ومتابعة المحاولات.</p></div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">@foreach([['إجمالي المحاولات',$total],['مكتملة',$completed],['قيد الاختبار',$inProgress],['بانتظار المعلم',$awaitingTeacher]] as [$label,$value])<article class="rounded-xl border border-border border-t-2 border-t-accent bg-white p-5 shadow-sm"><p class="text-sm text-muted">{{ $label }}</p><p class="mt-3 text-3xl font-bold text-primary">{{ $value }}</p></article>@endforeach</div>
+    <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><a href="{{ route('admin.questions.index') }}" class="rounded-xl border border-border bg-white p-6 hover:border-accent"><h2 class="font-bold text-primary">بنك الأسئلة</h2><p class="mt-2 text-sm text-muted">إضافة الأسئلة وترتيبها وإرفاق الوسائط.</p></a><a href="{{ route('admin.settings.edit') }}" class="rounded-xl border border-border bg-white p-6 hover:border-accent"><h2 class="font-bold text-primary">إعدادات الاختبار</h2><p class="mt-2 text-sm text-muted">تحديد المدة وإتاحة الاختبار.</p></a><a href="{{ route('admin.teachers.index') }}" class="rounded-xl border border-border bg-white p-6 hover:border-accent"><h2 class="font-bold text-primary">حسابات المعلمين</h2><p class="mt-2 text-sm text-muted">إضافة معلم أو تفعيل حسابه وتعطيله.</p></a></div>
+</section>
+@endsection
